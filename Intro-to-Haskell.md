@@ -134,6 +134,16 @@ This can **never** write to the screen.
 
 # DSLs
 
+## IO
+
+````haskell
+main = do 
+  str <- getLine
+  print str
+
+head [print "Hello", print "World"]
+````
+
 ## Arithmetic
 
 ````haskell
@@ -153,4 +163,11 @@ Welcome to 1998! Many innovations since then
  * HERMIT!
 
 # Example of Sunroof / Blank Canvas
+
+(Live Demo)
+
+# Example of Cloud Haskell
+
+(Live Demo)
+
 

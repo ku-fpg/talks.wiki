@@ -60,7 +60,9 @@ Everything has a type!
 # Currying
 
 ````haskell
-(Leave out)
+let f a b = a + b :: Int
+let g (a,b) = a + b :: Int
+:t take 5 
 ````
 
 # Eq, Ord, Show
@@ -81,15 +83,12 @@ map and filter
 
 # GHC
 
-````haskell
-There is a compiler,
-this is the principal way of using Haskell.
-````
+There is a compiler, this is the principal way of using Haskell.
 
 # Data types
 
 ````haskell
-data X = A | B | C Int
+data X = A | B | C Int | D Int Bool
 ````
 
 # Concept of a Wrapper
@@ -97,6 +96,8 @@ data X = A | B | C Int
 ````haskell
 data List a = List (Int -> a)
 ````
+
+These wrappers can be designated to have no runtime cost.
 
 # Functors and Monads
 
@@ -109,7 +110,7 @@ fmap :: Functor f => (a -> b) -> f a -> f b
 
 ````haskell
 State Monad
-Exeption Monad
+Exception Monad
 Set Monad
 IO Monad
 ````
@@ -129,6 +130,9 @@ instance Num Arith where {(+) = Add ; fromInteger = Val . fromIntegral  }
 :: Int -> Int -> Double
 ````
 
+This can **never** write to the screen.
+
+
 # Matrix Multiply In Haskell
 
 ````haskell
@@ -140,11 +144,12 @@ mm :: ( Bounded m, Ix m
 mm a b = forAll $ \ (i,j) -> sum [ a ! (i,r) * b ! (r,j) | r <- universe ]
 ````
 
-# Conclusion
+# Interim Conclusion
 
-Welcome to 1998! Many invovations since then
+Welcome to 1998! Many innovations since then
  * type functions & kinds
  * GADTs
  * Stream Fusion
  * Iterators
  * HERMIT!
+

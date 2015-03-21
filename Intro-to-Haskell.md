@@ -73,6 +73,16 @@ let g (a,b) = a + b :: Int
 :t (>)
 :t show
 ````
+# Matrix Multiply In Haskell
+
+````haskell
+-- | 'mm' is the 2D matrix multiply.
+mm :: ( Bounded m, Ix m
+      , Bounded n, Ix n
+      , Bounded o, Ix o
+      , Num a) => Matrix (m,n) a -> Matrix (n,o) a -> Matrix (m,o) a
+mm a b = forAll $ \ (i,j) -> sum [ a ! (i,r) * b ! (r,j) | r <- universe ]
+````
 
 # Map and Higher Order Functions
 
@@ -114,16 +124,6 @@ Exception Monad
 Set Monad
 IO Monad
 ````
-# DSLs
-
-## Arithmetic
-
-````haskell
-data Arith = Add Arith Arith | Val Int deriving Show
-instance Num Arith where {(+) = Add ; fromInteger = Val . fromIntegral  }
-````
-# Example of Sunroof / Blank Canvas
-
 # Proofs
 
 ````haskell
@@ -132,17 +132,16 @@ instance Num Arith where {(+) = Add ; fromInteger = Val . fromIntegral  }
 
 This can **never** write to the screen.
 
+# DSLs
 
-# Matrix Multiply In Haskell
+## Arithmetic
 
 ````haskell
--- | 'mm' is the 2D matrix multiply.
-mm :: ( Bounded m, Ix m
-      , Bounded n, Ix n
-      , Bounded o, Ix o
-      , Num a) => Matrix (m,n) a -> Matrix (n,o) a -> Matrix (m,o) a
-mm a b = forAll $ \ (i,j) -> sum [ a ! (i,r) * b ! (r,j) | r <- universe ]
+data Arith = Add Arith Arith | Val Int deriving Show
+instance Num Arith where {(+) = Add ; fromInteger = Val . fromIntegral  }
+eval :: Arith -> Int
 ````
+
 
 # Interim Conclusion
 
@@ -152,4 +151,6 @@ Welcome to 1998! Many innovations since then
  * Stream Fusion
  * Iterators
  * HERMIT!
+
+# Example of Sunroof / Blank Canvas
 
